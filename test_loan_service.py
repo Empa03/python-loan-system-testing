@@ -50,8 +50,11 @@ def test_zero_days_are_rejected_without_recording_loan():
     service = LoanService(repository)
 
     # Act
+    with pytest.raises(ValueError):
+            service.borrow_item(borrower_id=1, item_id=10, loan_days=0)
     # Use the service to try a zero-day loan. Expect the appropriate error.
 
     # Assert
+    assert repository.loans == []
     # Compare the entire list after the attempted loan.
-    pytest.skip("Complete the Act and Assert steps")
+    
