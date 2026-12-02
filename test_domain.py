@@ -26,23 +26,28 @@ def test_negative_days_are_rejected():
 
 def test_one_day_is_accepted():
     # Arrange
+    days = 1
     # Choose the smallest allowed loan duration.
 
     # Act
+    result = is_valid_loan_days(days)
     # Call the same domain rule as the zero-day test.
 
     # Assert
+    assert result is True
     # Check that the boundary value is accepted.
-    pytest.skip("Complete the Arrange/Act/Assert steps")
+    
 
 
 def test_missing_days_are_rejected():
     # Arrange
+    days = None
     # Use the Python value that represents missing input.
 
     # Act
+    result = is_valid_loan_days(days)
     # Call the domain rule with that value.
 
     # Assert
+    assert result is False
     # Check that a missing duration is rejected.
-    pytest.skip("Complete the Arrange/Act/Assert steps")
