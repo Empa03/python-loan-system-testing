@@ -51,3 +51,9 @@ def test_missing_days_are_rejected():
     # Assert
     assert result is False
     # Check that a missing duration is rejected.
+
+def test_decimal_days_are_rejected():
+    assert is_valid_loan_days(1.5) is False 
+
+def test_true_days_are_rejected():
+    assert is_valid_loan_days(True) is False

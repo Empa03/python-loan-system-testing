@@ -57,4 +57,20 @@ def test_zero_days_are_rejected_without_recording_loan():
     # Assert
     assert repository.loans == []
     # Compare the entire list after the attempted loan.
+
+def test_decimal_does_not_create_a_loan():
+    repository = FakeRepository()
+    service = LoanService(repository)
+
+    with pytest.raises(ValueError):
+        service.borrow_item(1, 10, 1.5)
+    assert repository.loans == []
+
+def test_true_does_not_create_a_loan():
+    repository = FakeRepository()
+    service = LoanService(repository)
+
+    with pytest.raises(ValueError):
+        service.borrow_item(1, 10, True)
+    assert repository.loans == []
     

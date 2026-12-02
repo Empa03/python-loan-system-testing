@@ -1,6 +1,6 @@
 """Beslut och ordningsföljd för ett låneförsök."""
 
-from domain import can_borrow
+from domain import can_borrow, is_valid_loan_days
 
 
 class LoanService:
@@ -11,7 +11,7 @@ class LoanService:
 
     def borrow_item(self, borrower_id: int, item_id: int, loan_days: int | None) -> None:
         # Avbryt vid första avslaget. I steg 4 samlar du den här regeln i domänen.
-        if loan_days is None or loan_days <= 0:
+        if not is_valid_loan_days(loan_days):
             raise ValueError("Lånetiden måste vara minst en dag")
 
         # Repositoryt tar reda på om exemplaret är upptaget. Domänregeln avgör
