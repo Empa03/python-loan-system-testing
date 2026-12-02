@@ -51,7 +51,7 @@ def test_zero_days_are_rejected_without_recording_loan():
 
     # Act
     with pytest.raises(ValueError):
-            service.borrow_item(borrower_id=1, item_id=10, loan_days=0)
+        service.borrow_item(borrower_id=1, item_id=10, loan_days=0)
     # Use the service to try a zero-day loan. Expect the appropriate error.
 
     # Assert

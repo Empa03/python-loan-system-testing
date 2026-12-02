@@ -33,9 +33,10 @@ def test_new_database_contains_no_loan_for_item(engine):
 
 
 def test_saved_loan_can_be_read_in_a_new_session(engine):
-    pytest.skip("Complete the readback assertions")
+    
 
     # Act
+
     # This function owns the write session and its transaction.
     borrow_item_in_database(engine, 1, 10, 14)
 
@@ -43,21 +44,33 @@ def test_saved_loan_can_be_read_in_a_new_session(engine):
     # Use a new session and check that the row exists before reading its fields.
     with Session(engine) as session:
         loan = session.get(ActiveLoan, 10)
+        assert loan is not None
+        assert loan.borrower_id == 1
+        assert loan.item_id == 10
+        assert loan.loan_days == 14
         # Check the borrower ID, item ID and loan duration.
 
 
 def test_rejected_second_loan_preserves_the_original_row(engine):
-    pytest.skip("Complete the rejected attempt and the state assertions")
+    
 
     # Arrange
     # Commit the first loan before attempting the second one.
     borrow_item_in_database(engine, 1, 10, 14)
 
     # Act
+    with pytest.raises(ValueError):
+        borrow_item_in_database(engine, 2, 10, 7)
     # Add the second attempt here and check the expected exception.
 
     # Assert
+
     # Read all rows, so an unexpected extra row can also be detected.
     with Session(engine) as session:
         loans = session.scalars(select(ActiveLoan)).all()
+        assert len(loans) == 1
+        loan = loans[0]
+        assert loan.borrower_id == 1
+        assert loan.item_id == 10
+        assert loan.loan_days == 14
         # Check the count before inspecting the first row's fields.
